@@ -1,0 +1,22 @@
+# Geheimnisse
+.env
+*.key
+*.pem
+secrets*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Laufzeitdaten
+logs/
+reports/
+*.db
+*.sqlite
+STOP
+
+# Daten (mit "python main.py sample" erzeugbar)
+data/*.csv
