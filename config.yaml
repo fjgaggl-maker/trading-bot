@@ -1,0 +1,30 @@
+# Trading-Bot Konfiguration
+# Modus: nur "paper" (Simulation) ist in diesem MVP umgesetzt.
+mode: paper
+
+account:
+  start_capital: 10000.0   # Startkapital der Simulation
+  fee_rate: 0.0005         # Gebühr pro Order (0,05 %)
+  slippage: 0.0002         # Slippage pro Ausführung (0,02 %)
+
+strategy:
+  name: ema_cross
+  ema_fast: 9
+  ema_slow: 21
+  ema_trend: 50
+  rsi_period: 14
+  rsi_long_max: 70         # kein Long, wenn RSI darüber (überkauft)
+  rsi_short_min: 30        # kein Short, wenn RSI darunter (überverkauft)
+  atr_period: 14
+  stop_atr_mult: 1.5       # Stop-Loss = Einstieg -/+ 1,5 x ATR
+  take_profit_rr: 2.0      # Take-Profit = 2 x Risiko (Chance-Risiko-Verhältnis)
+
+risk:
+  risk_per_trade: 0.01     # max. 1 % des Kontos pro Trade
+  max_daily_loss: 0.03     # bei -3 % Tagesverlust Stopp bis zum nächsten Tag
+  max_open_positions: 3
+  max_trades_per_day: 10
+
+data:
+  csv_path: data/sample.csv   # Spalten: timestamp,open,high,low,close,volume
+  train_ratio: 0.6            # Aufteilung Training/Test gegen Overfitting
